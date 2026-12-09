@@ -7,6 +7,6 @@ public class MainMenuSceneLoader : MonoBehaviour
     public void OpenGameMap()
     {
         // 按场景名称加载 GameMap，替换当前的 MainMenu 场景。
-        SceneManager.LoadScene("GameMap");
+        SceneManager.LoadScene("OulaHarbor");
     }
 }
