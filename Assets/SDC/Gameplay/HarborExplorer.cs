@@ -9,12 +9,14 @@ public class HarborExplorer : MonoBehaviour
     public Vector3[] testSpawns;
     public float walkSpeed = 3f;
     public float runSpeed = 5.5f;
+    public float jumpHeight = 1f;
     public float cameraDistance = 3.2f;
 
     private CharacterController controller;
     private float yaw;
     private float pitch = 10f;
     private float verticalSpeed;
+    private int jumpsRemaining = 2;
     private Vector3 spawn;
     private bool controlsActive = true;
 
@@ -57,10 +59,20 @@ public class HarborExplorer : MonoBehaviour
         var direction = Quaternion.Euler(0f, yaw, 0f) * Vector3.ClampMagnitude(input, 1f);
         if (direction.sqrMagnitude > 0.01f)
             visual.rotation = Quaternion.RotateTowards(visual.rotation, Quaternion.LookRotation(direction), 540f * Time.deltaTime);
-        if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -2f;
+        if (controller.isGrounded && verticalSpeed <= 0f)
+        {
+            verticalSpeed = -2f;
+            jumpsRemaining = 2;
+        }
+        if (keyboard.spaceKey.wasPressedThisFrame && jumpsRemaining > 0)
+        {
+            verticalSpeed = Mathf.Sqrt(jumpHeight * -2f * Physics.gravity.y);
+            jumpsRemaining--;
+        }
         verticalSpeed += Physics.gravity.y * Time.deltaTime;
         var speed = keyboard.leftShiftKey.isPressed ? runSpeed : walkSpeed;
-        controller.Move((direction * speed + Vector3.up * verticalSpeed) * Time.deltaTime);
+        var collisions = controller.Move((direction * speed + Vector3.up * verticalSpeed) * Time.deltaTime);
+        if ((collisions & CollisionFlags.Above) != 0 && verticalSpeed > 0f) verticalSpeed = 0f;
 
         if (keyboard.f1Key.wasPressedThisFrame) Teleport(0);
         if (keyboard.f2Key.wasPressedThisFrame) Teleport(1);
@@ -95,6 +107,7 @@ public class HarborExplorer : MonoBehaviour
         transform.position = position;
         controller.enabled = true;
         verticalSpeed = 0f;
+        jumpsRemaining = 2;
     }
 
     private void OnDisable()
