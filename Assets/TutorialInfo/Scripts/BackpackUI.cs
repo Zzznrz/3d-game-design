@@ -1,62 +1,53 @@
 using UnityEngine;
-// 项目使用新版输入系统时，引用对应的键盘功能。
-#if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
-#endif
-// 管理背包的打开和关闭，挂在一直启用的 Player HUD 上。
+using UnityEngine.UI;
+
 public class BackpackUI : MonoBehaviour
 {
-    // 在 Inspector 中拖入场景里的 Inventory Panel。
     [SerializeField] private GameObject inventoryPanel;
-
-    //保存打开背包前的鼠标状态，关闭时恢复。
+    public Text header;
+    private HarborExplorer explorer;
     private CursorLockMode previousLockMode;
     private bool previousCursorVisible;
+    public GameObject Panel => inventoryPanel;
+    public bool IsOpen => inventoryPanel != null && inventoryPanel.activeSelf;
 
     private void Start()
     {
-        //开始游戏时默认隐藏背包。
+        explorer = FindFirstObjectByType<HarborExplorer>();
         inventoryPanel.SetActive(false);
     }
 
     private void Update()
     {
-        // 根据项目使用的输入系统，检测是否按下 Tab。
-#if ENABLE_INPUT_SYSTEM
-        bool pressedTab = Keyboard.current != null
-            && Keyboard.current.tabKey.wasPressedThisFrame;
-#else
-        bool pressedTab = Input.GetKeyDown(KeyCode.Tab);
-#endif
-
-        // 按下 Tab 时，在打开和关闭之间切换。
-        if (pressedTab)
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return;
+        if (keyboard.tabKey.wasPressedThisFrame)
         {
-            if (inventoryPanel.activeSelf)
-                Close();
-            else
-                Open();
+            if (IsOpen) Close();
+            else Open();
         }
+        else if (IsOpen && keyboard.escapeKey.wasPressedThisFrame) Close();
     }
 
     public void Open()
     {
-        // 记录鼠标原来的状态
+        if (IsOpen) return;
         previousLockMode = Cursor.lockState;
         previousCursorVisible = Cursor.visible;
-
-        // 显示背包，并释放鼠标，方便点击物品。
         inventoryPanel.SetActive(true);
+        if (header != null) header.text = "\u4ed3\u5e93";
+        if (explorer != null) explorer.inputBlocked = true;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
     public void Close()
     {
-        // 隐藏背包，并恢复之前的鼠标状态
+        if (!IsOpen) return;
         inventoryPanel.SetActive(false);
+        if (explorer != null) explorer.inputBlocked = false;
         Cursor.lockState = previousLockMode;
         Cursor.visible = previousCursorVisible;
-
     }
 }

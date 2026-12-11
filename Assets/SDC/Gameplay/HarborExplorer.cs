@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
+[DefaultExecutionOrder(-100)]
 public class HarborExplorer : MonoBehaviour
 {
     public Transform visual;
@@ -11,6 +12,7 @@ public class HarborExplorer : MonoBehaviour
     public float runSpeed = 5.5f;
     public float jumpHeight = 1f;
     public float cameraDistance = 3.2f;
+    public bool inputBlocked;
 
     private CharacterController controller;
     private float yaw;
@@ -31,6 +33,7 @@ public class HarborExplorer : MonoBehaviour
 
     private void Update()
     {
+        if (inputBlocked) return;
         var keyboard = Keyboard.current;
         var mouse = Mouse.current;
         if (keyboard == null || mouse == null) return;
