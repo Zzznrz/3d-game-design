@@ -7,6 +7,7 @@ public class HarborExplorer : MonoBehaviour
 {
     public Transform visual;
     public Camera followCamera;
+    public Animator animator;
     public Vector3[] testSpawns;
     public float walkSpeed = 3f;
     public float runSpeed = 5.5f;
@@ -60,6 +61,19 @@ public class HarborExplorer : MonoBehaviour
         var input = new Vector3((keyboard.dKey.isPressed ? 1f : 0f) - (keyboard.aKey.isPressed ? 1f : 0f), 0f,
             (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f));
         var direction = Quaternion.Euler(0f, yaw, 0f) * Vector3.ClampMagnitude(input, 1f);
+
+        if (animator != null)
+        {
+            float animSpeed = 0f;
+
+            if (input.sqrMagnitude > 0.01f)
+            {
+                animSpeed = keyboard.leftCtrlKey.isPressed ? 1f : 2f;
+            }
+
+            animator.SetFloat("Speed", animSpeed);
+        }
+
         if (direction.sqrMagnitude > 0.01f)
             visual.rotation = Quaternion.RotateTowards(visual.rotation, Quaternion.LookRotation(direction), 540f * Time.deltaTime);
         if (controller.isGrounded && verticalSpeed <= 0f)
@@ -73,8 +87,7 @@ public class HarborExplorer : MonoBehaviour
             jumpsRemaining--;
         }
         verticalSpeed += Physics.gravity.y * Time.deltaTime;
-        var speed = keyboard.leftShiftKey.isPressed ? runSpeed : walkSpeed;
-        var collisions = controller.Move((direction * speed + Vector3.up * verticalSpeed) * Time.deltaTime);
+        var speed = keyboard.leftCtrlKey.isPressed ? walkSpeed : runSpeed;        var collisions = controller.Move((direction * speed + Vector3.up * verticalSpeed) * Time.deltaTime);
         if ((collisions & CollisionFlags.Above) != 0 && verticalSpeed > 0f) verticalSpeed = 0f;
 
         if (keyboard.f1Key.wasPressedThisFrame) Teleport(0);
