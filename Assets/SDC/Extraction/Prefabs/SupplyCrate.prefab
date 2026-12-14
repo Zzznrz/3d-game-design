@@ -550,6 +550,7 @@ GameObject:
   m_Component:
   - component: {fileID: 352027197763422609}
   - component: {fileID: 8025320522710188806}
+  - component: {fileID: 3883117178530803589}
   m_Layer: 0
   m_Name: SupplyCrate
   m_TagString: Untagged
@@ -608,6 +609,44 @@ MonoBehaviour:
   label: 
   interactionDistance: 2.8
   focusOffset: {x: 0, y: 0.5, z: 0}
+--- !u!114 &3883117178530803589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4245633021035105048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0ff84216d150474494e0a97e0766047, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarborLootChest
+  catalog:
+  - {fileID: 11400000, guid: 7da8d68733d344acfaa49b720f2c1b76, type: 2}
+  - {fileID: 11400000, guid: d59560276bbec4587bda61d1832b6115, type: 2}
+  - {fileID: 11400000, guid: 192d9816aafc0407fa764e7b7d954176, type: 2}
+  - {fileID: 11400000, guid: dd8ea33f2b9054f48911aca72bcd7c42, type: 2}
+  - {fileID: 11400000, guid: e54350f6bd12b42cea59b8af14f16b96, type: 2}
+  - {fileID: 11400000, guid: 12225e59a93454137bf1642e81f501d9, type: 2}
+  - {fileID: 11400000, guid: 0497309269c194defbbbffdec2b983a7, type: 2}
+  - {fileID: 11400000, guid: 13d6df6b149724c6d95b574109fe1877, type: 2}
+  - {fileID: 11400000, guid: 627d0f6a1bb754dcaa59805543a6647a, type: 2}
+  - {fileID: 11400000, guid: 83aa48e2ce0e64804869992f52cf9696, type: 2}
+  - {fileID: 11400000, guid: 2a1b19fbe918d48ad9ef3e360d3db16c, type: 2}
+  - {fileID: 11400000, guid: f8d4bddf065c74a1c9ce5da9764c58b2, type: 2}
+  - {fileID: 11400000, guid: 0f69edfefc3c54cddacef4566a230e1a, type: 2}
+  searchEffects:
+  - {fileID: 6349141100259090013}
+  - {fileID: 4324503546390522597}
+  indicatorLights:
+  - {fileID: 5981946470403244427}
+  - {fileID: 5990212284382594129}
+  - {fileID: 6887629002377950162}
+  - {fileID: 6601695216153104888}
+  - {fileID: 6495311335562059806}
+  - {fileID: 5960678737123303564}
+  searchedLightMaterial: {fileID: 2100000, guid: 254b46a292f244bb883362cd2c5951e3, type: 2}
+  contents: []
 --- !u!1 &4324503546390522597
 GameObject:
   m_ObjectHideFlags: 0

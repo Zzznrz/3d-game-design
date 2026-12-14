@@ -10,11 +10,12 @@ public class HarborInteraction : MonoBehaviour
     public Text prompt;
     public string searchPrompt;
     public string extractionPrompt;
+    public HarborLootUI lootUI;
     private HarborInteractable[] targets;
 
     private void Start()
     {
-        targets = FindObjectsByType<HarborInteractable>(FindObjectsSortMode.None);
+        targets = FindObjectsByType<HarborInteractable>();
         prompt.font = Font.CreateDynamicFontFromOSFont(
             new[] { "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Arial" }, 30);
         if (backpack.header != null) backpack.header.font = prompt.font;
@@ -68,11 +69,14 @@ public class HarborInteraction : MonoBehaviour
     {
         backpack.Open();
         if (backpack.header != null) backpack.header.text = target.label;
+        var chest = target.GetComponent<HarborLootChest>();
+        if (lootUI != null && chest != null) lootUI.Open(chest);
         prompt.gameObject.SetActive(false);
     }
 
     public void Extract()
     {
+        RunLootBag.Deposit();
         LobbyInventoryReturn.openOnArrival = true;
         SceneManager.LoadScene("MainMenu");
     }
