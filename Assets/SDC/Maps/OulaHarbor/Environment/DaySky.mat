@@ -28,7 +28,7 @@ Material:
     m_Colors:
     - _CloudColor: {r: 1, g: 0.98999995, b: 0.96, a: 1}
     - _HorizonColor: {r: 0.72, g: 0.88, b: 1, a: 1}
-    - _SkyColor: {r: 0.15999997, g: 0.45999992, b: 0.85, a: 1}
+    - _SkyColor: {r: 0.08, g: 0.43, b: 0.9, a: 1}
     - _SunDirection: {r: 0.32139382, g: 0.76604456, b: -0.5566703, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

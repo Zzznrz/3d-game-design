@@ -17,14 +17,16 @@ public class HarborExplorer : MonoBehaviour
 
     private CharacterController controller;
     private float yaw;
-    private float pitch = 10f;
+    private float pitch = 3f;
     private float verticalSpeed;
+    public float VerticalSpeed => verticalSpeed;
     private int jumpsRemaining = 2;
     private Vector3 spawn;
     private bool controlsActive = true;
 
     private void Start()
     {
+        if (animator && GameObject.Find("Imagination Bar")) gameObject.AddComponent<HarborCombat>();
         controller = GetComponent<CharacterController>();
         spawn = transform.position;
         yaw = visual.eulerAngles.y;
@@ -62,13 +64,14 @@ public class HarborExplorer : MonoBehaviour
             (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f));
         var direction = Quaternion.Euler(0f, yaw, 0f) * Vector3.ClampMagnitude(input, 1f);
 
+        bool sprint = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
         if (animator != null)
         {
             float animSpeed = 0f;
 
             if (input.sqrMagnitude > 0.01f)
             {
-                animSpeed = keyboard.leftCtrlKey.isPressed ? 1f : 2f;
+                animSpeed = sprint ? 2f : 1f;
             }
 
             animator.SetFloat("Speed", animSpeed);
@@ -83,11 +86,12 @@ public class HarborExplorer : MonoBehaviour
         }
         if (keyboard.spaceKey.wasPressedThisFrame && jumpsRemaining > 0)
         {
-            verticalSpeed = Mathf.Sqrt(jumpHeight * -2f * Physics.gravity.y);
+            verticalSpeed = Mathf.Sqrt(jumpHeight * 44f);
             jumpsRemaining--;
         }
-        verticalSpeed += Physics.gravity.y * Time.deltaTime;
-        var speed = keyboard.leftCtrlKey.isPressed ? walkSpeed : runSpeed;        var collisions = controller.Move((direction * speed + Vector3.up * verticalSpeed) * Time.deltaTime);
+        verticalSpeed -= 22f * Time.deltaTime;
+        var speed = sprint ? runSpeed : walkSpeed;
+        var collisions = controller.Move((direction * speed + Vector3.up * verticalSpeed) * Time.deltaTime);
         if ((collisions & CollisionFlags.Above) != 0 && verticalSpeed > 0f) verticalSpeed = 0f;
 
         if (keyboard.f1Key.wasPressedThisFrame) Teleport(0);
@@ -100,6 +104,9 @@ public class HarborExplorer : MonoBehaviour
     {
         if (followCamera == null) return;
         var pivot = transform.position + Vector3.up * 1.35f;
+        var shoulder = Quaternion.Euler(0, yaw, 0) * Vector3.right;
+        if (animator && !Physics.SphereCast(pivot, .16f, shoulder, out _, .52f, ~(1 << 2), QueryTriggerInteraction.Ignore))
+            pivot += shoulder * .52f;
         var direction = -(Quaternion.Euler(pitch, yaw, 0f) * Vector3.forward);
         var backfaces = Physics.queriesHitBackfaces;
         Physics.queriesHitBackfaces = true;

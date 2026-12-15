@@ -3,8 +3,9 @@ Shader "SDC/Soft Toon"
     Properties
     {
         _BaseMap ("Texture", 2D) = "white" {}
-        _BaseColor ("Color", Color) = (1,1,1,1)
+        [MainColor] _BaseColor ("Color", Color) = (1,1,1,1)
         _AmbientColor ("Shade Light", Color) = (0.4,0.44,0.5,1)
+        _Portrait ("Character Light", Range(0,1)) = 0
         _Cull ("Cull", Float) = 0
         _Cutoff ("Cutoff", Float) = 0.5
     }
@@ -29,7 +30,7 @@ Shader "SDC/Soft Toon"
                 float4 _BaseMap_ST;
                 half4 _BaseColor;
                 half4 _AmbientColor;
-                float _Cull, _Cutoff;
+                float _Cull, _Cutoff, _Portrait;
             CBUFFER_END
             struct Attributes { float4 position : POSITION; float3 normal : NORMAL; float2 uv : TEXCOORD0; };
             struct Varyings
@@ -54,12 +55,18 @@ Shader "SDC/Soft Toon"
             {
                 half3 normal = normalize(input.normal);
                 Light sun = GetMainLight(TransformWorldToShadowCoord(input.worldPosition));
-                half band = smoothstep(0.38, 0.55, dot(normal, sun.direction) * 0.5 + 0.5);
-                half shade = lerp(0.42, 1, band) * lerp(0.5, 1, sun.shadowAttenuation);
-                half3 ambient = _AmbientColor.rgb + SampleSH(normal) * 0.25;
+                half facing = dot(normal, sun.direction);
+                half band = smoothstep(-0.12, 0.12, facing);
+                half light = band * lerp(0.16, 1.0, sun.shadowAttenuation);
                 AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(GetNormalizedScreenSpaceUV(input.position));
-                half3 textureColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
-                half3 color = textureColor * (ambient * ao.indirectAmbientOcclusion + sun.color * shade * 0.65 * ao.directAmbientOcclusion);
+                half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
+                half3 sky = half3(0.39, 0.46, 0.59) + _AmbientColor.rgb + SampleSH(normal) * 0.18;
+                half3 shade = lerp(sky, half3(0.73, 0.77, 0.91), _Portrait);
+                half3 direct = sun.color * half3(0.85, 0.75, 0.62) * light;
+                half3 color = albedo * (shade * ao.indirectAmbientOcclusion + direct * ao.directAmbientOcclusion);
+                half edge = 1 - saturate(dot(normal, GetWorldSpaceNormalizeViewDir(input.worldPosition)));
+                color += _Portrait * smoothstep(0.58, 0.96, edge) * half3(0.04, 0.08, 0.12);
+                color += half3(0.008, 0.012, 0.023) * (1 - light);
                 return half4(MixFog(color, input.fog), 1);
             }
             ENDHLSL
