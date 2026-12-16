@@ -51,7 +51,9 @@ public class HarborCombat : MonoBehaviour
     void LateUpdate()
     {
         var keys = Keyboard.current;
-        bool active = !player.inputBlocked && Cursor.lockState == CursorLockMode.Locked && keys != null;
+        var mouse = Mouse.current;
+        bool active = !player.inputBlocked && Cursor.lockState == CursorLockMode.Locked
+            && keys != null && mouse != null;
         rifle.JumpPose(!controller.isGrounded, player.VerticalSpeed);
         if (!active)
         {
@@ -76,7 +78,7 @@ public class HarborCombat : MonoBehaviour
             else warningUntil = Time.time + 1;
         }
         bool special = orb.activeSelf && keys.kKey.wasReleasedThisFrame;
-        bool fire = !orb.activeSelf && keys.jKey.isPressed;
+        bool fire = !orb.activeSelf && mouse.leftButton.isPressed;
         if (orb.activeSelf && keys.kKey.isPressed) held += Time.deltaTime;
         float charge = Mathf.Min(Mathf.Clamp01((held-.2f)/1.5f), (energy.value-20)/20f);
         charge = Mathf.Max(0,charge);

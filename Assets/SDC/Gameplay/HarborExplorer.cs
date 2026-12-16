@@ -64,14 +64,15 @@ public class HarborExplorer : MonoBehaviour
             (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f));
         var direction = Quaternion.Euler(0f, yaw, 0f) * Vector3.ClampMagnitude(input, 1f);
 
-        bool sprint = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
+        // 默认跑步，按住 Shift 静步。
+        bool walking = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
         if (animator != null)
         {
             float animSpeed = 0f;
 
             if (input.sqrMagnitude > 0.01f)
             {
-                animSpeed = sprint ? 2f : 1f;
+                animSpeed = walking ? 1f : 2f;
             }
 
             animator.SetFloat("Speed", animSpeed);
@@ -90,7 +91,7 @@ public class HarborExplorer : MonoBehaviour
             jumpsRemaining--;
         }
         verticalSpeed -= 22f * Time.deltaTime;
-        var speed = sprint ? runSpeed : walkSpeed;
+        var speed = walking ? walkSpeed : runSpeed;
         var collisions = controller.Move((direction * speed + Vector3.up * verticalSpeed) * Time.deltaTime);
         if ((collisions & CollisionFlags.Above) != 0 && verticalSpeed > 0f) verticalSpeed = 0f;
 

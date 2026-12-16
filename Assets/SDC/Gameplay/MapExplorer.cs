@@ -53,7 +53,10 @@ public class MapExplorer : MonoBehaviour
         yaw += turn * turnSpeed * Time.deltaTime;
         var forward = (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f);
         var direction = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * forward;
-        var speed = keyboard.leftShiftKey.isPressed ? runSpeed : walkSpeed;
+        // 默认跑步，按住 Shift 静步。
+        var speed = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed
+            ? walkSpeed
+            : runSpeed;
         if (controller.isGrounded && verticalSpeed < 0f)
             verticalSpeed = -1f;
         verticalSpeed += Physics.gravity.y * Time.deltaTime;
