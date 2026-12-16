@@ -10,14 +10,14 @@ public class InventoryDetailUI : MonoBehaviour   // 把这个脚本挂在Item De
     [SerializeField] private TMP_Text itemDescription;
 
     // 当玩家点击一个物品格子时，用该物品的数据更新详情面板。
-    public void Show(InventoryItemData item)
+    public void Show(MaterialCatalogItem item, int amount)
     {
         // 如果没有传入物品，就停止，避免空数据报错。
         if (item == null) return;
 
         //显示物品名称，价值和介绍
-        itemName.text = item.itemName;
-        itemValue.text = $"Value: {item.value}";
+        itemName.text = item.displayName;
+        itemValue.text = $"Value: {item.value}   Owned: {amount}";
         itemDescription.text = item.description;
 
         // 显示物品图标： 如果没有物品图标，就隐藏白色的图标方块。

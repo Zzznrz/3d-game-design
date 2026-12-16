@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HarborSfx : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class HarborSfx : MonoBehaviour
     [SerializeField] AudioClip enemyDeath;
     [SerializeField] AudioClip extractionSuccess;
     [SerializeField, Range(0f, 1f)] float volume = .65f;
+    [SerializeField] bool bindUiButtons = true;
 
     AudioSource source;
 
@@ -19,6 +21,9 @@ public class HarborSfx : MonoBehaviour
         source = gameObject.AddComponent<AudioSource>();
         source.playOnAwake = false;
         source.spatialBlend = 0f;
+        if (bindUiButtons)
+            foreach (var button in FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                button.onClick.AddListener(PlayUIClick);
     }
 
     public void PlayUIClick() => Play(uiClick);

@@ -11,5 +11,6 @@ public class MaterialCatalogItem : ScriptableObject
     public string qualityName;
     public Color qualityColor;
     public Sprite icon;
+    [Min(0)] public int value;
     [TextArea] public string description;
 }

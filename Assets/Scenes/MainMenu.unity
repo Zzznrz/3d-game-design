@@ -17081,7 +17081,7 @@ GameObject:
   - component: {fileID: 2071500401}
   - component: {fileID: 2071500402}
   m_Layer: 0
-  m_Name: Main Menu UI SFX
+  m_Name: UI SFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17111,11 +17111,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2071500400}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a9e4f23c8b64b7b9e5a6f1c2d3e4f50, type: 3}
+  m_Script: {fileID: 11500000, guid: 9c2b6c07c3e54bc2a4c3de6d55d1f3a2, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  clickSound: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
+  uiClick: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
   volume: 0.55
+  bindUiButtons: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

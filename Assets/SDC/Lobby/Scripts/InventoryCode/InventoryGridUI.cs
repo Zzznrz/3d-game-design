@@ -11,7 +11,7 @@ public class InventoryGridUI: MonoBehaviour   //挂在Inventory Panel 上，负�
     [SerializeField] private InventoryDetailUI detailUI;
 
     // 按顺序放入仓库的物品：第一个元素进入第一个格子。
-    [SerializeField] private InventoryItemData[] items = new InventoryItemData[0];
+    [SerializeField] private MaterialCatalogItem[] items = new MaterialCatalogItem[0];
 
 
     private void Start()
@@ -25,10 +25,10 @@ public class InventoryGridUI: MonoBehaviour   //挂在Inventory Panel 上，负�
             InventorySlotUI slotUI = newSlot.GetComponent<InventorySlotUI>();
 
             // 有对应物品就取出：超过物品数量的格子保持为空。
-            InventoryItemData item = i < items.Length ? items[i] : null;
+            MaterialCatalogItem item = i < items.Length ? items[i] : null;
 
             // 把物品和详情面板交给这个格子。
-            slotUI.Setup(item, detailUI);
+            slotUI.Setup(item, item == null ? 0 : 1, detailUI);
 
             
         }

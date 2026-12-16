@@ -10,7 +10,8 @@ public class InventorySlotUI : MonoBehaviour
     [SerializeField] private Image itemIcon;
 
     //保存这个格子的物品，以及右侧的详情界面。
-    private InventoryItemData item;
+    private MaterialCatalogItem item;
+    private int amount;
     private InventoryDetailUI detailUI;
     private Button button;
 
@@ -25,13 +26,14 @@ public class InventorySlotUI : MonoBehaviour
         // 点击空格子不做事，点击有物品的格子则显示详情。
         if(item != null && detailUI != null)
         {
-            detailUI.Show(item);
+            detailUI.Show(item, amount);
         }
     }
-    public void Setup(InventoryItemData newItem,InventoryDetailUI newDetailUI)
+    public void Setup(MaterialCatalogItem newItem, int newAmount, InventoryDetailUI newDetailUI)
     {
         //仓库生成格子时，把对应物品和详情界面交给这个格子。
         item = newItem;
+        amount = newAmount;
         detailUI = newDetailUI;
 
         // 有图标就显示，空格子或尚未设置图标时隐藏图标。
