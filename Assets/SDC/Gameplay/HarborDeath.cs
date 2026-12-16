@@ -21,6 +21,7 @@ public class HarborDeath : MonoBehaviour
         player.enabled = false;
         GetComponent<HarborCombat>().enabled = false;
         foreach (var audio in GetComponents<AudioSource>()) audio.Stop();
+        FindFirstObjectByType<HarborMusic>()?.PlayDeath();
         foreach (var renderer in GetComponentsInChildren<Renderer>()) renderer.enabled = false;
         foreach (var enemy in FindObjectsByType<EmemyChase>()) enemy.enabled = false;
         foreach (var shot in FindObjectsByType<HarborPulse>()) Destroy(shot.gameObject);

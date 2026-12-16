@@ -76,6 +76,7 @@ public class HarborInteraction : MonoBehaviour
 
     public void Extract()
     {
+        FindFirstObjectByType<HarborSfx>()?.PlayExtractionSuccess();
         RunLootBag.Deposit();
         LobbyInventoryReturn.openOnArrival = true;
         SceneManager.LoadScene("MainMenu");

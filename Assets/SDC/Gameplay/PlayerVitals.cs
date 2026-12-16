@@ -10,15 +10,30 @@ public class PlayerVitals : MonoBehaviour
     int health = maxHealth;
     float fear;
     float recoveryTime;
+    HarborMusic music;
+    HarborSfx sfx;
+    bool inCombat;
 
     public void MarkCombat()
     {
         recoveryTime = Time.time + 5f;
+        if (!inCombat)
+        {
+            inCombat = true;
+            music?.EnterCombat();
+        }
     }
 
     void Update()
     {
-        if (health <= 0 || fear <= 0 || Time.time < recoveryTime) return;
+        if (health <= 0) return;
+        if (inCombat && Time.time >= recoveryTime)
+        {
+            inCombat = false;
+            music?.ExitCombat();
+        }
+        if (fear <= 0) return;
+        if (Time.time < recoveryTime) return;
         fear = Mathf.MoveTowards(fear, 0, 20f * Time.deltaTime);
         fearBar.value = fear;
     }
@@ -37,6 +52,8 @@ public class PlayerVitals : MonoBehaviour
 
     void Start()
     {
+        music = FindFirstObjectByType<HarborMusic>();
+        sfx = FindFirstObjectByType<HarborSfx>();
         if (lockedHealth) lockedHealth.gameObject.SetActive(false);
         healthBar.maxValue = maxHealth;
         fearBar.maxValue = 100;
@@ -47,6 +64,7 @@ public class PlayerVitals : MonoBehaviour
     {
         if (health == 0 || damage <= 0) return;
         MarkCombat();
+        sfx?.PlayPlayerHurt();
         if (fear >= 100)
         {
             damage *= 2;

@@ -20,9 +20,11 @@ public class HarborLootUI : MonoBehaviour
     public Text[] bagNames;
     public Text[] bagAmounts;
     private HarborLootChest currentChest;
+    HarborSfx sfx;
 
     private void Start()
     {
+        sfx = FindFirstObjectByType<HarborSfx>();
         RunLootBag.Items.Clear();
         var font = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Segoe UI", "Liberation Sans" }, 30);
         foreach (var text in window.GetComponentsInChildren<Text>(true)) text.font = font;
@@ -42,7 +44,11 @@ public class HarborLootUI : MonoBehaviour
     public void Open(HarborLootChest chest)
     {
         currentChest = chest;
-        if (chest != null) chest.Search();
+        if (chest != null)
+        {
+            chest.Search();
+            sfx?.PlayChestOpen();
+        }
         window.SetActive(true);
         Refresh();
     }
@@ -52,6 +58,7 @@ public class HarborLootUI : MonoBehaviour
         if (currentChest == null || index >= currentChest.contents.Count) return;
         var stack = currentChest.contents[index];
         RunLootBag.Add(stack.item, stack.amount);
+        sfx?.PlayItemPickup();
         currentChest.contents.RemoveAt(index);
         Refresh();
     }
@@ -60,6 +67,7 @@ public class HarborLootUI : MonoBehaviour
     {
         if (currentChest == null) return;
         foreach (var stack in currentChest.contents) RunLootBag.Add(stack.item, stack.amount);
+        sfx?.PlayReward();
         currentChest.contents.Clear();
         Refresh();
     }

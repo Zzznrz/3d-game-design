@@ -103,7 +103,13 @@ public class EmemyChase : MonoBehaviour
     {
         retaliateUntil = Time.time + 6f;
         health -= damage;
-        if (health <= 0) gameObject.SetActive(false);
+        var sfx = FindFirstObjectByType<HarborSfx>();
+        if (health <= 0)
+        {
+            sfx?.PlayEnemyDeath();
+            gameObject.SetActive(false);
+        }
+        else sfx?.PlayEnemyHit();
     }
 
     void OnDestroy()
