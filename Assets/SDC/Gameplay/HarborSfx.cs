@@ -6,6 +6,8 @@ public class HarborSfx : MonoBehaviour
     [SerializeField] AudioClip uiClick;
     [SerializeField] AudioClip chestOpen;
     [SerializeField] AudioClip itemPickup;
+    [SerializeField] AudioClip medicineUse;
+    [SerializeField] AudioClip energyRestore;
     [SerializeField] AudioClip reward;
     [SerializeField] AudioClip playerHurt;
     [SerializeField] AudioClip enemyHit;
@@ -29,6 +31,8 @@ public class HarborSfx : MonoBehaviour
     public void PlayUIClick() => Play(uiClick);
     public void PlayChestOpen() => Play(chestOpen);
     public void PlayItemPickup() => Play(itemPickup);
+    public void PlayMedicineUse() => Play(medicineUse);
+    public void PlayEnergyRestore() => Play(energyRestore);
     public void PlayReward() => Play(reward);
     public void PlayPlayerHurt() => Play(playerHurt);
     public void PlayEnemyHit() => Play(enemyHit);

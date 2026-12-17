@@ -9,6 +9,7 @@ public class HarborCombat : MonoBehaviour
     PlayerVitals vitals;
     AudioSource effects, charging;
     AudioClip report, burst;
+    HarborSfx sfx;
     HarborRifle rifle;
     EmemyChase locked;
     float nextShot;
@@ -22,6 +23,7 @@ public class HarborCombat : MonoBehaviour
     {
         player = GetComponent<HarborExplorer>();
         vitals = GetComponent<PlayerVitals>();
+        sfx = FindFirstObjectByType<HarborSfx>();
         energy = GameObject.Find("Imagination Bar").GetComponent<Slider>();
         effects = gameObject.AddComponent<AudioSource>();
         charging = gameObject.AddComponent<AudioSource>();
@@ -67,7 +69,7 @@ public class HarborCombat : MonoBehaviour
         if (keys.qKey.wasPressedThisFrame) locked = locked ? null : SelectTarget();
         if (keys.hKey.wasPressedThisFrame && !orb.activeSelf) vitals.UseMedicine();
         if (keys.mKey.wasPressedThisFrame && !orb.activeSelf) Drink();
-        if (keys.kKey.wasPressedThisFrame)
+        if (mouse.rightButton.wasPressedThisFrame)
         {
             if (energy.value >= 20)
             {
@@ -77,9 +79,9 @@ public class HarborCombat : MonoBehaviour
             }
             else warningUntil = Time.time + 1;
         }
-        bool special = orb.activeSelf && keys.kKey.wasReleasedThisFrame;
+        bool special = orb.activeSelf && mouse.rightButton.wasReleasedThisFrame;
         bool fire = !orb.activeSelf && mouse.leftButton.isPressed;
-        if (orb.activeSelf && keys.kKey.isPressed) held += Time.deltaTime;
+        if (orb.activeSelf && mouse.rightButton.isPressed) held += Time.deltaTime;
         float charge = Mathf.Min(Mathf.Clamp01((held-.2f)/1.5f), (energy.value-20)/20f);
         charge = Mathf.Max(0,charge);
         var camera = player.followCamera.transform;
@@ -155,6 +157,7 @@ public class HarborCombat : MonoBehaviour
         if (stack == null) return;
         energy.value += stack.item.itemId == "ManaGreen" ? 20 : 40;
         if (--stack.amount == 0) items.Remove(stack);
+        sfx?.PlayEnergyRestore();
     }
 
     void OnGUI()

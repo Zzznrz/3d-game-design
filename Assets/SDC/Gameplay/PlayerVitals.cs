@@ -47,6 +47,7 @@ public class PlayerVitals : MonoBehaviour
         int amount = stack.item.itemId == "HealthGreen" ? 20 : 40;
         health = Mathf.Min(maxHealth, health + amount);
         if (--stack.amount == 0) items.Remove(stack);
+        sfx?.PlayMedicineUse();
         RefreshBars();
     }
 

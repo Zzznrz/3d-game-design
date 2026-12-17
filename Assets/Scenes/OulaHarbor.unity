@@ -61949,6 +61949,8 @@ MonoBehaviour:
   uiClick: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
   chestOpen: {fileID: 8300000, guid: c5e2a73ad4706440f93bf05df0b465fe, type: 3}
   itemPickup: {fileID: 8300000, guid: dc6614beca09347ec9b258f12d154bdd, type: 3}
+  medicineUse: {fileID: 8300000, guid: dc6614beca09347ec9b258f12d154bdd, type: 3}
+  energyRestore: {fileID: 8300000, guid: dc6614beca09347ec9b258f12d154bdd, type: 3}
   reward: {fileID: 8300000, guid: b99da9a57308d4ba1bee1cf1d9038376, type: 3}
   playerHurt: {fileID: 8300000, guid: a235d590ef2a04d1b85b61ef4c21337c, type: 3}
   enemyHit: {fileID: 8300000, guid: 2c5292ba5cf254919a6b9e2b18e04f49, type: 3}
